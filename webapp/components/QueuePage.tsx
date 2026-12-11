@@ -1,5 +1,6 @@
 import type {FC} from 'hono/jsx'
 import type {Episode} from '../types'
+import {BASE_PATH} from '../basePath'
 
 export const QueuePage: FC<{ episodes: Episode[] }> = ({episodes}) => (
     <div class="queue-page">
@@ -52,7 +53,7 @@ const QueueRow: FC<{ episode: Episode; position: number }> = ({episode, position
             </button>
             <button
                 class="queue-remove-btn"
-                hx-delete={`/queue/${encodeURIComponent(episode.id)}`}
+                hx-delete={`${BASE_PATH}/queue/${encodeURIComponent(episode.id)}`}
                 hx-target="#queue-list"
                 hx-swap="innerHTML"
                 aria-label="Remove from queue"

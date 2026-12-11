@@ -1,5 +1,6 @@
 import type {FC} from 'hono/jsx'
 import type {Episode} from '../types'
+import {BASE_PATH} from '../basePath'
 
 function relativeTime(iso: string | null): string | null {
     if (!iso) return null
@@ -45,7 +46,7 @@ export const EpisodeDetail: FC<{episode: Episode}> = ({episode}) => {
                 </button>
                 <button
                     class="episode-queue-btn"
-                    hx-post={`/queue/${encodeURIComponent(episode.id)}`}
+                    hx-post={`${BASE_PATH}/queue/${encodeURIComponent(episode.id)}`}
                     hx-swap="none"
                     title="Add to queue"
                 >

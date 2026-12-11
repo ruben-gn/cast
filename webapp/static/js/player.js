@@ -22,7 +22,7 @@ function syncPlayButtonState() {
 document.addEventListener('htmx:afterSettle', syncPlayButtonState);
 
 document.addEventListener('DOMContentLoaded', function() {
-    fetch('/api/queue')
+    fetch(BASE_PATH + '/api/queue')
         .then(function(r) { return r.json(); })
         .then(function(episodes) { updateQueueBadge(episodes.length); })
         .catch(function() {});
@@ -134,7 +134,7 @@ var ws = null;
 
 function getWs() {
     if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return ws;
-    ws = new WebSocket('ws://' + window.location.host + '/api/playback');
+    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + window.location.host + BASE_PATH + '/api/playback');
     ws.onmessage = function (event) {
         var msg = JSON.parse(event.data);
         if (msg.type === 'state') {
@@ -199,7 +199,7 @@ function togglePlayed(btn) {
     var id = btn.dataset.id;
     var played = btn.dataset.played === 'true';
     var method = played ? 'DELETE' : 'POST';
-    fetch('/api/episodes/' + encodeURIComponent(id) + '/played', {method: method})
+    fetch(BASE_PATH + '/api/episodes/' + encodeURIComponent(id) + '/played', {method: method})
         .then(function(r) {
             if (!r.ok) return;
             if (played) unmarkPlayed(id); else markPlayed(id);
@@ -287,12 +287,12 @@ function updateQueueBadge(count) {
 }
 
 function playNextInQueue() {
-    fetch('/api/queue')
+    fetch(BASE_PATH + '/api/queue')
         .then(function (r) { return r.json(); })
         .then(function (episodes) {
             if (!episodes || episodes.length === 0) return;
             var next = episodes[0];
-            fetch('/queue/' + encodeURIComponent(next.id), {method: 'DELETE'});
+            fetch(BASE_PATH + '/queue/' + encodeURIComponent(next.id), {method: 'DELETE'});
             updateQueueBadge(episodes.length - 1);
             playEpisodeData(next.id, next.audioUrl, next.title, next.podcastImage || '', next.podcastName || '');
         })
@@ -413,7 +413,7 @@ document.addEventListener('dragend', function (e) {
         if (pos) pos.textContent = i + 1;
     });
     var ids = rows.map(function (r) { return r.dataset.id; });
-    fetch('/api/queue', {
+    fetch(BASE_PATH + '/api/queue', {
         method: 'PUT',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({episodeIds: ids}),
@@ -423,7 +423,7 @@ document.addEventListener('dragend', function (e) {
 });
 
 function reloadQueue() {
-    fetch('/queue', {headers: {'HX-Request': 'true'}})
+    fetch(BASE_PATH + '/queue', {headers: {'HX-Request': 'true'}})
         .then(function (r) { return r.text(); })
         .then(function (html) {
             var el = document.getElementById('content-container');

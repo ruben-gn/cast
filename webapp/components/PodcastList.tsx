@@ -1,5 +1,6 @@
 import type {FC} from 'hono/jsx'
 import type {Podcast} from '../types'
+import {BASE_PATH} from '../basePath'
 
 export const PodcastList: FC<{ podcasts: Podcast[] }> = ({podcasts}) => (
     <div class="podcast-list">
@@ -26,7 +27,7 @@ const PodcastGrid: FC<{ podcasts: Podcast[] }> = ({podcasts}) => (
 const PodcastCard: FC<{ podcast: Podcast }> = ({podcast}) => (
     <div
         class="podcast-card-link"
-        hx-get={`/podcasts/${podcast.id}`}
+        hx-get={`${BASE_PATH}/podcasts/${podcast.id}`}
         hx-target="#content-container"
         hx-swap="outerHTML"
         hx-push-url="true"
@@ -39,7 +40,7 @@ const PodcastCard: FC<{ podcast: Podcast }> = ({podcast}) => (
                 {podcast.listening ? (
                     <button
                         class="listening-badge listening-badge--on"
-                        hx-delete={`/api/podcasts/${podcast.id}/listening`}
+                        hx-delete={`${BASE_PATH}/api/podcasts/${podcast.id}/listening`}
                         hx-target=".podcast-list"
                         hx-swap="outerHTML"
                         onclick="event.stopPropagation()"
@@ -48,7 +49,7 @@ const PodcastCard: FC<{ podcast: Podcast }> = ({podcast}) => (
                 ) : (
                     <button
                         class="listening-badge listening-badge--off"
-                        hx-post={`/api/podcasts/${podcast.id}/listening`}
+                        hx-post={`${BASE_PATH}/api/podcasts/${podcast.id}/listening`}
                         hx-target=".podcast-list"
                         hx-swap="outerHTML"
                         onclick="event.stopPropagation()"

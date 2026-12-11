@@ -9,13 +9,14 @@ import {SettingsPage} from './components/SettingsPage'
 import {NowPlaying} from './components/NowPlaying'
 import {EpisodeDetail} from './components/EpisodeDetail'
 import type {Podcast, PodcastDetail as PodcastDetailType, Episode} from './types'
+import {BASE_PATH} from './basePath'
 
 const KOTLIN_API = process.env.KOTLIN_API ?? 'http://localhost:8100'
 const WS_API = KOTLIN_API.replace(/^http/, 'ws')
 
-const app = new Hono()
+const app = new Hono({strict: false}).basePath(BASE_PATH)
 
-app.use('/static/*', serveStatic({root: './'}))
+app.use('/static/*', serveStatic({root: './', rewriteRequestPath: (path) => path.slice(BASE_PATH.length)}))
 
 app.get('/', async (c) => {
     const res = await fetch(`${KOTLIN_API}/api/episodes/recent`)
@@ -78,7 +79,7 @@ app.post('/podcasts', async (c) => {
             </div>
         )
     }
-    return c.redirect('/podcasts')
+    return c.redirect(`${BASE_PATH}/podcasts`)
 })
 
 app.post('/podcasts/import', async (c) => {
@@ -105,7 +106,7 @@ app.post('/podcasts/import', async (c) => {
             </div>
         )
     }
-    return c.redirect('/podcasts')
+    return c.redirect(`${BASE_PATH}/podcasts`)
 })
 
 app.get('/now-playing', async (c) => {
@@ -309,7 +310,7 @@ Bun.serve<WsData>({
     port: 3000,
     fetch(req, server) {
         const url = new URL(req.url)
-        if (url.pathname === '/api/playback') {
+        if (url.pathname === `${BASE_PATH}/api/playback`) {
             const kotlinWs = new WebSocket(`${WS_API}/api/playback`)
             const upgraded = server.upgrade(req, {data: {kotlinWs, buffer: []}})
             if (upgraded) return

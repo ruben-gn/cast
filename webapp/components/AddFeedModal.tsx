@@ -1,4 +1,5 @@
 import type {FC} from 'hono/jsx'
+import {BASE_PATH} from '../basePath'
 
 export const AddFeedModal: FC = () => (
     <dialog id="add-feed-modal" onclick="if(event.target===this)this.close()" onclose="document.getElementById('rss-url-input').value='';document.getElementById('opml-input').value='';document.getElementById('sub-error').classList.remove('visible')">
@@ -16,7 +17,7 @@ export const AddFeedModal: FC = () => (
             <form id="modal-dismiss" method="dialog"></form>
             <form
                 class="subscribe-form"
-                hx-post="/podcasts"
+                hx-post={`${BASE_PATH}/podcasts`}
                 hx-target="#content-container"
                 hx-swap="outerHTML"
                 hx-indicator="#sub-spinner"
@@ -43,7 +44,7 @@ export const AddFeedModal: FC = () => (
             <div class="modal-divider"><span>or</span></div>
             <form
                 class="subscribe-form"
-                hx-post="/podcasts/import"
+                hx-post={`${BASE_PATH}/podcasts/import`}
                 hx-target="#content-container"
                 hx-swap="outerHTML"
                 hx-encoding="multipart/form-data"

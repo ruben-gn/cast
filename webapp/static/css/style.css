@@ -126,7 +126,7 @@ body#main-body::before {
     z-index: -1;
     pointer-events: none;
     opacity: var(--grain-alpha);
-    background-image: url('/static/img/paper_grain.png');
+    background-image: url('../img/paper_grain.png');
     background-repeat: repeat;
     background-size: 160px 160px;
 }

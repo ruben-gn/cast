@@ -1,6 +1,7 @@
 import type {FC} from 'hono/jsx'
 import type {Episode, Podcast} from '../types'
 import {EpisodeItem} from './EpisodeItem'
+import {BASE_PATH} from '../basePath'
 
 export const PodcastDetail: FC<{ podcast: Podcast; episodes: Episode[] }> = ({podcast, episodes}) => (
     <div class="podcast-detail">
@@ -14,7 +15,7 @@ export const PodcastDetail: FC<{ podcast: Podcast; episodes: Episode[] }> = ({po
                 <div class="podcast-actions">
                     <button
                         class="podcast-action-btn"
-                        hx-post={`/api/podcasts/${podcast.id}/played`}
+                        hx-post={`${BASE_PATH}/api/podcasts/${podcast.id}/played`}
                         hx-swap="none"
                         {...{"hx-on:htmx:after-request": "if(event.detail.successful) markAllEpisodesPlayed()"}}
                         title="Mark all as played"
@@ -24,7 +25,7 @@ export const PodcastDetail: FC<{ podcast: Podcast; episodes: Episode[] }> = ({po
                     {podcast.listening ? (
                         <button
                             class="podcast-action-btn"
-                            hx-delete={`/podcasts/${podcast.id}/listening`}
+                            hx-delete={`${BASE_PATH}/podcasts/${podcast.id}/listening`}
                             hx-target="#content-container"
                             hx-swap="outerHTML"
                         >
@@ -33,7 +34,7 @@ export const PodcastDetail: FC<{ podcast: Podcast; episodes: Episode[] }> = ({po
                     ) : (
                         <button
                             class="podcast-action-btn"
-                            hx-post={`/podcasts/${podcast.id}/listening`}
+                            hx-post={`${BASE_PATH}/podcasts/${podcast.id}/listening`}
                             hx-target="#content-container"
                             hx-swap="outerHTML"
                         >

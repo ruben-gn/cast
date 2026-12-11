@@ -1,5 +1,6 @@
 import type {FC} from 'hono/jsx'
 import type {Episode} from '../types'
+import {BASE_PATH} from '../basePath'
 
 export const EpisodeItem: FC<{ episode: Episode }> = ({episode}) => {
     const hasDescription = episode.description.trim() !== ''
@@ -18,7 +19,7 @@ export const EpisodeItem: FC<{ episode: Episode }> = ({episode}) => {
             <div class="episode-main">
                 <div
                     class="episode-header"
-                    hx-get={`/episodes/${encodeURIComponent(episode.id)}`}
+                    hx-get={`${BASE_PATH}/episodes/${encodeURIComponent(episode.id)}`}
                     hx-target="#content-container"
                     hx-swap="outerHTML"
                     hx-push-url="true"
@@ -28,7 +29,7 @@ export const EpisodeItem: FC<{ episode: Episode }> = ({episode}) => {
                 <div class="episode-actions">
                     <button
                         class="episode-queue-btn"
-                        hx-post={`/queue/${encodeURIComponent(episode.id)}`}
+                        hx-post={`${BASE_PATH}/queue/${encodeURIComponent(episode.id)}`}
                         hx-swap="none"
                         title="Add to queue"
                     >

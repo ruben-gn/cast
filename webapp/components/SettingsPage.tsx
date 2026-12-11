@@ -1,4 +1,5 @@
 import type {FC} from 'hono/jsx'
+import {BASE_PATH} from '../basePath'
 
 export const SettingsPage: FC<{ hidePlayed: boolean, recentListeningOnly: boolean }> = ({hidePlayed, recentListeningOnly}) => (
     <div class="settings-page">
@@ -18,7 +19,7 @@ export const SettingsPage: FC<{ hidePlayed: boolean, recentListeningOnly: boolea
                     type="checkbox"
                     name="hidePlayed"
                     checked={hidePlayed}
-                    hx-post="/settings"
+                    hx-post={`${BASE_PATH}/settings`}
                     hx-trigger="change"
                     hx-include="closest form"
                     hx-swap="none"
@@ -30,7 +31,7 @@ export const SettingsPage: FC<{ hidePlayed: boolean, recentListeningOnly: boolea
                     type="checkbox"
                     name="recentListeningOnly"
                     checked={recentListeningOnly}
-                    hx-post="/settings"
+                    hx-post={`${BASE_PATH}/settings`}
                     hx-trigger="change"
                     hx-include="closest form"
                     hx-swap="none"

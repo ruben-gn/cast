@@ -1,5 +1,6 @@
 import type {Child, FC} from 'hono/jsx'
 import { AddFeedModal } from './AddFeedModal'
+import { BASE_PATH } from '../basePath'
 
 export const Layout: FC<{ title: string, children: Child }> = ({ title, children }) => (
   <html lang="en">
@@ -9,8 +10,8 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" />
-      <link rel="stylesheet" href="/static/css/style.css" />
-      <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+      <link rel="stylesheet" href={`${BASE_PATH}/static/css/style.css`} />
+      <link rel="icon" type="image/svg+xml" href={`${BASE_PATH}/static/favicon.svg`} />
       <script src="https://unpkg.com/htmx.org@1.9.10"></script>
       <title>{title}</title>
     </head>
@@ -22,7 +23,7 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
             <div
               class="nav-link"
               data-path="/"
-              hx-get="/"
+              hx-get={`${BASE_PATH}/`}
               hx-target="#content-container"
               hx-swap="outerHTML"
               hx-push-url="true"
@@ -31,7 +32,7 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
             <div
               class="nav-link"
               data-path="/podcasts"
-              hx-get="/podcasts"
+              hx-get={`${BASE_PATH}/podcasts`}
               hx-target="#content-container"
               hx-swap="outerHTML"
               hx-push-url="true"
@@ -40,7 +41,7 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
             <div
               class="nav-link"
               data-path="/queue"
-              hx-get="/queue"
+              hx-get={`${BASE_PATH}/queue`}
               hx-target="#content-container"
               hx-swap="outerHTML"
               hx-push-url="true"
@@ -49,7 +50,7 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
             <div
               class="nav-link"
               data-path="/settings"
-              hx-get="/settings"
+              hx-get={`${BASE_PATH}/settings`}
               hx-target="#content-container"
               hx-swap="outerHTML"
               hx-push-url="true"
@@ -69,7 +70,7 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
         </div>
       </div>
       <div id="player-bar">
-        <div class="player-bar-main" hx-get="/now-playing" hx-target="#content-container" hx-swap="outerHTML" hx-push-url="true">
+        <div class="player-bar-main" hx-get={`${BASE_PATH}/now-playing`} hx-target="#content-container" hx-swap="outerHTML" hx-push-url="true">
           <img id="player-artwork" class="player-artwork" alt="" />
           <div class="player-info">
             <span id="player-title" class="player-title"></span>
@@ -90,7 +91,8 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
         <div class="player-progress"><div id="player-progress-fill" class="player-progress-fill"></div></div>
         <audio id="player-audio"></audio>
       </div>
-      <script src="/static/js/player.js"></script>
+      <script dangerouslySetInnerHTML={{__html: `var BASE_PATH = ${JSON.stringify(BASE_PATH)};`}}/>
+      <script src={`${BASE_PATH}/static/js/player.js`}></script>
       <script dangerouslySetInnerHTML={{__html: `
         function currentTheme() {
           try { return localStorage.getItem('cast-theme') || 'system'; } catch (e) { return 'system'; }
@@ -113,7 +115,7 @@ export const Layout: FC<{ title: string, children: Child }> = ({ title, children
           });
         }
         function updateNavActive() {
-          var path = window.location.pathname;
+          var path = window.location.pathname.slice(BASE_PATH.length) || '/';
           document.querySelectorAll('.nav-link[data-path]').forEach(function(el) {
             var p = el.dataset.path;
             var active = p === '/' ? path === '/' : path === p || path.startsWith(p + '/');
