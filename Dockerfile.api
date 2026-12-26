@@ -27,6 +27,6 @@ USER app
 #   MaxMetaspaceSize   cap class-metadata growth
 #   Xss512k            smaller thread stacks (Netty spins up many threads)
 #   ExitOnOutOfMemory  let the orchestrator restart a wedged process
-ENV JAVA_OPTS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -XX:MaxMetaspaceSize=128m -Xss512k -XX:+ExitOnOutOfMemoryError"
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=50 -XX:+UseSerialGC -XX:MaxMetaspaceSize=128m -Xss512k -XX:+ExitOnOutOfMemoryError"
 EXPOSE 8100
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]
