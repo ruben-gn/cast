@@ -4,11 +4,19 @@
 # Docker base images skip it so security patches land fast.
 version: 2
 updates:
+  # Separate, so a stuck Android bump doesn't hold back the server.
   - package-ecosystem: gradle
-    directories: ["/", "/android"]
+    directory: /
     schedule: { interval: weekly, day: friday }
     groups:
       gradle: { update-types: [minor, patch] }
+    cooldown: { default-days: 7 }
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule: { interval: weekly, day: friday }
+    groups:
+      gradle-android: { update-types: [minor, patch] }
     cooldown: { default-days: 7 }
 
   - package-ecosystem: bun
