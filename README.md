@@ -2,6 +2,14 @@
 
 A self-hosted podcast player focused on seamless cross-device playback continuity. Start an episode on the web, pick it up on Android — exactly where you left off.
 
+## Who wrote what
+
+The backend was designed and largely written by hand — architecture decisions, domain modelling, SQL schema, test structure. Once that baseline was set, Claude Code joined in as a supervised coding assistant: generating boilerplate, suggesting implementations, catching bugs, and explaining trade-offs. Everything it produced was reviewed before it landed.
+
+The webapp and Android app are a different story: both are **fully AI-generated**. The workflow was conversational — describe a feature, review the output, redirect as needed, iterate. No webapp or Android code was written by hand.
+
+This project is partly a working app and partly an experiment in what that kind of collaboration actually produces at scale.
+
 ## Features
 
 - **Playback sync** — position is persisted server-side and shared across all clients in real time via WebSocket
@@ -54,11 +62,3 @@ Data is persisted in a named Docker volume (`db-data`).
 ```
 cast.serverUrl=http://your-host:8100
 ```
-
-## Built with Claude Code
-
-The backend was designed and largely written by hand — architecture decisions, domain modelling, SQL schema, test structure. Once that baseline was set, Claude Code joined in as a supervised coding assistant: generating boilerplate, suggesting implementations, catching bugs, and explaining trade-offs. Everything it produced was reviewed before it landed.
-
-The webapp and Android app are a different story: both are **fully AI-generated**. The workflow was conversational — describe a feature, review the output, redirect as needed, iterate. No webapp or Android code was written by hand.
-
-This project is partly a working app and partly an experiment in what that kind of collaboration actually produces at scale.
