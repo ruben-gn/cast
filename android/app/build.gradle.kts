@@ -19,7 +19,7 @@ val ciVersionName = System.getenv("CAST_VERSION_NAME") ?: "1.0"
 
 android {
     namespace = "cast.android"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "cast.android"
