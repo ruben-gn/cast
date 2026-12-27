@@ -1,6 +1,7 @@
 import type {FC} from 'hono/jsx'
 import type {Episode} from '../types'
 import {BASE_PATH} from '../basePath'
+import {descriptionHtml} from '../description'
 
 function relativeTime(iso: string | null): string | null {
     if (!iso) return null
@@ -73,7 +74,7 @@ export const EpisodeDetail: FC<{episode: Episode}> = ({episode}) => {
                 </div>
             )}
             {episode.description.trim() !== '' && (
-                <div class="episode-detail-description" dangerouslySetInnerHTML={{__html: episode.description.replace(/<a\s/gi, '<a target="_blank" rel="noopener noreferrer" ')}}/>
+                <div class="episode-detail-description" dangerouslySetInnerHTML={{__html: descriptionHtml(episode.description)}}/>
             )}
         </div>
     )

@@ -1,6 +1,7 @@
 import type {FC} from 'hono/jsx'
 import type {Episode} from '../types'
 import {BASE_PATH} from '../basePath'
+import {descriptionHtml} from '../description'
 
 export const EpisodeItem: FC<{ episode: Episode }> = ({episode}) => {
     const hasDescription = episode.description.trim() !== ''
@@ -79,7 +80,7 @@ export const EpisodeItem: FC<{ episode: Episode }> = ({episode}) => {
             {hasDescription && (
                 <details class="episode-description-details">
                     <summary class="episode-description-summary">Show more</summary>
-                    <div class="episode-description-body" dangerouslySetInnerHTML={{__html: episode.description.replace(/<a\s/gi, '<a target="_blank" rel="noopener noreferrer" ')}}/>
+                    <div class="episode-description-body" dangerouslySetInnerHTML={{__html: descriptionHtml(episode.description)}}/>
                 </details>
             )}
         </div>
