@@ -24,7 +24,7 @@ This project is partly a working app and partly an experiment in what that kind 
 - **OPML import** — bulk-import subscriptions from another app
 - **Android app** — native Jetpack Compose player with Android Auto support, a home screen widget, and light/dark themes
 - **Background refresh** — feeds update automatically via WorkManager
-- **APK releases** — every push to `main` builds a signed debug APK and publishes it as a GitHub release
+- **APK releases** — every push to `main` that touches the Android app or shared models builds a signed debug APK and publishes it as a GitHub release
 
 **Planned:** chapter support, in-app podcast search and discovery.
 
@@ -46,7 +46,7 @@ The backend follows a **Ports & Adapters (Hexagonal)** structure: domain use cas
 Prerequisites: Docker and Docker Compose.
 
 ```bash
-git clone https://github.com/your-username/cast.git
+git clone https://github.com/ruben-gn/cast.git
 cd cast
 docker compose up
 ```
