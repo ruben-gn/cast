@@ -1,5 +1,5 @@
 import {Hono} from 'hono'
-import {serveStatic} from 'hono/bun'
+import {serveStatic} from '@hono/bun'
 import {Layout} from './components/Layout'
 import {PodcastList} from './components/PodcastList'
 import {PodcastDetail} from './components/PodcastDetail'
