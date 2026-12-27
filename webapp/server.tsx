@@ -1,4 +1,5 @@
 import {Hono} from 'hono'
+import {csrf} from 'hono/csrf'
 import {serveStatic} from '@hono/bun'
 import {Layout} from './components/Layout'
 import {PodcastList} from './components/PodcastList'
@@ -15,6 +16,9 @@ const KOTLIN_API = process.env.KOTLIN_API ?? 'http://localhost:8100'
 const WS_API = KOTLIN_API.replace(/^http/, 'ws')
 
 const app = new Hono({strict: false}).basePath(BASE_PATH)
+
+// There's no login, so without this any website could post forms here from your browser.
+app.use(csrf())
 
 app.use('/static/*', serveStatic({root: './', rewriteRequestPath: (path) => path.slice(BASE_PATH.length)}))
 
