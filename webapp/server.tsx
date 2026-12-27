@@ -315,6 +315,8 @@ Bun.serve<WsData>({
     fetch(req, server) {
         const url = new URL(req.url)
         if (url.pathname === `${BASE_PATH}/api/playback`) {
+            // csrf() doesn't cover WebSockets.
+            if (req.headers.get('origin')?.split('://')[1] !== req.headers.get('host')) return new Response('Forbidden', {status: 403})
             const kotlinWs = new WebSocket(`${WS_API}/api/playback`)
             const upgraded = server.upgrade(req, {data: {kotlinWs, buffer: []}})
             if (upgraded) return

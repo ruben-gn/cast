@@ -1,5 +1,6 @@
 import io.ktor.client.*
 import io.ktor.client.plugins.*
+import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
 import io.ktor.server.plugins.calllogging.*
@@ -7,6 +8,7 @@ import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.di.*
 import io.ktor.server.request.httpMethod
 import io.ktor.server.request.uri
+import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import org.slf4j.event.Level
@@ -42,6 +44,7 @@ fun Application.installCommon(clock: Clock = Clock.systemUTC()) {
         }
     }
 
+    install(RefuseOtherSites)
     install(IgnoreTrailingSlash)
     install(WebSockets) {
         pingPeriod = 30.seconds
@@ -49,5 +52,13 @@ fun Application.installCommon(clock: Clock = Clock.systemUTC()) {
 
     dependencies {
         provide<Clock> { clock }
+    }
+}
+
+/** There's no login, so without this any website could make your browser call the API. Only browsers send Origin. */
+private val RefuseOtherSites = createApplicationPlugin("RefuseOtherSites") {
+    onCall { call ->
+        val origin = call.request.headers[HttpHeaders.Origin] ?: return@onCall
+        if (origin.substringAfter("://") != call.request.headers[HttpHeaders.Host]) call.respond(HttpStatusCode.Forbidden)
     }
 }

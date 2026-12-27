@@ -2,6 +2,7 @@ import api.installRoutes
 import application.installApplicationModule
 import cast.api.*
 import configuration.*
+import io.kotest.assertions.throwables.shouldThrowAny
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
@@ -700,6 +701,33 @@ class AppTest : DescribeSpec({
 
                 val recent = json.get("/api/episodes/recent").body<List<EpisodeDetailDto>>()
                 recent.any { it.podcastId == p1.id } shouldBe true
+            }
+        }
+    }
+
+    describe("requests from a browser") {
+        it("refuses other websites, including on the playback socket") {
+            testApp { json, ws ->
+                for (site in listOf("https://evil.example", "null")) {
+                    json.post("/api/podcasts") {
+                        contentType(ContentType.Application.Json)
+                        header(HttpHeaders.Origin, site)
+                        setBody(AddPodcastRequest(feedUrl))
+                    }.status shouldBe HttpStatusCode.Forbidden
+                    shouldThrowAny {
+                        ws.webSocket("/api/playback", { header(HttpHeaders.Origin, site) }) { }
+                    }
+                }
+                json.get("/api/podcasts").body<JsonArray>().shouldBeEmpty()
+            }
+        }
+
+        it("allows the API's own address") {
+            testApp { json, _ ->
+                json.get("/api/podcasts") {
+                    header(HttpHeaders.Host, "hobby:8100")
+                    header(HttpHeaders.Origin, "http://hobby:8100")
+                }.status shouldBe HttpStatusCode.OK
             }
         }
     }
