@@ -6,8 +6,8 @@
     "dev": "bun --watch run server.tsx"
   },
   "dependencies": {
-    "@hono/bun": "^1.0.2",
-    "hono": "^5.0.3",
+    "@hono/bun": "^1.0.3",
+    "hono": "^5.0.5",
     "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
